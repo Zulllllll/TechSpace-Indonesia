@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSpace Indonesia</title>
+
+    <!-- Menghubungkan CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TechSpace.</div>
+
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#artikel">Artikel</a>
+        <a href="#bookmark">Bookmark</a>
+        <a href="#tentang">Tentang</a>
+    </nav>
+
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<!-- BERANDA -->
+<div class="hero" id="beranda">
+    <h1>Jelajahi Dunia Teknologi Tanpa Batas</h1>
+
+    <p>
+        Temukan informasi, wawasan, dan perkembangan teknologi
+        terbaru. Mulai dari Artificial Intelligence, komputer,
+        gadget, hingga dunia pemrograman.
+    </p>
+
+    <button onclick="document.getElementById('artikel').scrollIntoView({behavior:'smooth'})">
+        Jelajahi Artikel
+    </button>
+</div>
+
+<!-- ARTIKEL PILIHAN -->
+<section>
+    <div class="section-title">
+        <h2>Artikel Pilihan</h2>
+        <p>Kenali berbagai perkembangan teknologi melalui TechSpace.</p>
+    </div>
+
+    <div class="featured">
+        <div class="featured-main">
+            <span class="tag">ARTIFICIAL INTELLIGENCE</span>
+            <h2>Mengenal Perkembangan Kecerdasan Buatan</h2>
+            <p>
+                Bagaimana AI membantu manusia dalam berbagai
+                bidang kehidupan dan pekerjaan?
+            </p>
+            <br>
+            <button onclick="showDetail(1)">Baca Selengkapnya</button>
+        </div>
+
+        <div class="featured-side">
+            <div class="featured-small">
+                <span class="tag">PEMROGRAMAN</span>
+                <h3>Belajar Dasar Web Development</h3>
+                <p>Memahami HTML, CSS, dan JavaScript sebagai dasar pembuatan website.</p>
+            </div>
+
+            <div class="featured-small">
+                <span class="tag">KEAMANAN DIGITAL</span>
+                <h3>Pentingnya Cyber Security</h3>
+                <p>Memahami cara menjaga data dan informasi pribadi di internet.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DAFTAR ARTIKEL -->
+<section id="artikel">
+    <div class="section-title">
+        <h2>Eksplorasi Teknologi</h2>
+        <p>Temukan artikel berdasarkan kategori yang kamu minati.</p>
+    </div>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Cari artikel teknologi...">
+
+        <button class="filter-btn active" onclick="filterData('Semua',this)">Semua</button>
+        <button class="filter-btn" onclick="filterData('AI',this)">AI</button>
+        <button class="filter-btn" onclick="filterData('Komputer',this)">Komputer</button>
+        <button class="filter-btn" onclick="filterData('Gadget',this)">Gadget</button>
+        <button class="filter-btn" onclick="filterData('Pemrograman',this)">Pemrograman</button>
+        <button class="filter-btn" onclick="filterData('Keamanan',this)">Keamanan</button>
+    </div>
+
+    <div class="article-grid" id="articleList"></div>
+</section>
+
+<!-- BOOKMARK -->
+<section id="bookmark">
+    <div class="section-title">
+        <h2>Artikel Tersimpan</h2>
+        <p>Daftar artikel yang kamu simpan sebagai favorit.</p>
+    </div>
+
+    <div class="article-grid" id="bookmarkList"></div>
+</section>
+
+<!-- TAMBAH ARTIKEL -->
+<section id="tambah">
+    <div class="section-title">
+        <h2>Bagikan Informasi Teknologi</h2>
+        <p>Tambahkan artikel teknologi versimu sendiri.</p>
+    </div>
+
+    <form class="form-box" id="articleForm">
+
+        <label>Judul Artikel</label>
+        <input type="text" id="title" required placeholder="Masukkan judul artikel">
+
+        <label>Kategori</label>
+        <select id="category">
+            <option value="AI">Artificial Intelligence</option>
+            <option value="Komputer">Komputer</option>
+            <option value="Gadget">Gadget</option>
+            <option value="Pemrograman">Pemrograman</option>
+            <option value="Keamanan">Keamanan Digital</option>
+        </select>
+
+        <label>URL Gambar</label>
+        <input type="url" id="image" required placeholder="https://...">
+
+        <label>Deskripsi Artikel</label>
+        <textarea id="description" rows="5" required placeholder="Tuliskan isi informasi teknologi..."></textarea>
+
+        <button type="submit" class="submit-btn">
+            + Tambahkan Artikel
+        </button>
+    </form>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang">
+    <div class="section-title">
+        <h2>Tentang TechSpace</h2>
+    </div>
+
+    <div class="about">
+        <b>TechSpace Indonesia</b> merupakan platform informasi
+        teknologi yang bertujuan memberikan wawasan kepada
+        masyarakat mengenai perkembangan dunia digital.
+
+        <br><br>
+
+        Melalui website ini, pengunjung dapat mengenal berbagai
+        teknologi seperti Artificial Intelligence, komputer,
+        gadget, pemrograman, dan keamanan digital.
+
+        <br><br>
+
+        TechSpace diharapkan menjadi tempat eksplorasi dan
+        pembelajaran teknologi yang mudah diakses oleh siapa saja.
+    </div>
+</section>
+
+<footer>
+    <h3>TechSpace Indonesia</h3>
+    <p>Explore Technology, Expand Your Knowledge.</p>
+    <br>
+    <p>&copy; 2026 TechSpace Indonesia. All Rights Reserved.</p>
+    <p>Created by <strong>Muhammad Zulfati</strong></p>
+</footer>
+
+<!-- MODAL DETAIL -->
+<div class="modal" id="modal">
+    <div class="modal-box" id="modalContent"></div>
+</div>
+
+<!-- Menghubungkan JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
